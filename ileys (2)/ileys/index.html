@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ilays Primary School Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div>
+          <h1>Ilays Portal</h1>
+          <p>Login or sign up to manage your school dashboard.</p>
+        </div>
+        <div class="auth-switch">
+          <button id="showLoginBtn" class="auth-tab active">Login</button>
+          <button id="showSignupBtn" class="auth-tab">Sign Up</button>
+        </div>
+      </div>
+      <div class="auth-forms">
+        <form id="loginForm" class="auth-form">
+          <label>Email<input type="email" id="loginEmail" required></label>
+          <label>Password<input type="password" id="loginPassword" required></label>
+          <button type="submit" class="primary-btn">Sign In</button>
+        </form>
+        <form id="signupForm" class="auth-form hidden">
+          <label>Full Name<input type="text" id="signupName" required></label>
+          <label>Email<input type="email" id="signupEmail" required></label>
+          <label>Password<input type="password" id="signupPassword" required></label>
+          <button type="submit" class="primary-btn">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./WhatsApp Image 2026-05-31 at 08.50.14.jpeg" alt="Ilays Schools Logo" class="brand-logo">
+        <div>
+          <h1>Ilays</h1>
+          <small>Primary School</small>
+        </div>
+      </div>
+      <div class="sidebar-description">
+        <p>Dashboard for school administrators with attendance, fee collection and live activity overview.</p>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-target="dashboard"><span class="nav-icon">🏠</span> Dashboard</button>
+        <button class="nav-item" data-target="registration"><span class="nav-icon">📝</span> Registration</button>
+        <button class="nav-item" data-target="students"><span class="nav-icon">👦</span> Students</button>
+        <button class="nav-item" data-target="teachers"><span class="nav-icon">👩‍🏫</span> Teachers</button>
+        <button class="nav-item" data-target="exams"><span class="nav-icon">📚</span> Exams</button>
+        <button class="nav-item" data-target="attendance"><span class="nav-icon">📈</span> Attendance</button>
+        <button class="nav-item" data-target="library"><span class="nav-icon">📖</span> Library</button>
+        <button class="nav-item" data-target="finance"><span class="nav-icon">💰</span> Finance</button>
+        <button class="nav-item" data-target="transport"><span class="nav-icon">🚌</span> Transport</button>
+        <button class="nav-item" data-target="messages"><span class="nav-icon">💬</span> Messages</button>
+        <button class="nav-item" data-target="online-portal"><span class="nav-icon">🌐</span> Portal</button>
+        <button class="nav-item admin-button" data-target="admin" aria-label="Admin settings"><span class="nav-icon">⚙️</span><span class="nav-text">Admin</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Live system built with HTML, CSS & JS only.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <div>
+            <h2 id="dashboardGreeting">Welcome back, Admin!</h2>
+            <p id="topDate">Here's what's happening at your school today.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-search">
+            <input type="search" placeholder="Search anything...">
+            <span class="search-icon">🔍</span>
+          </div>
+          <button class="icon-btn">🔔<span class="badge">3</span></button>
+          <button class="icon-btn">✉️<span class="badge">5</span></button>
+          <button id="refreshBtn" class="secondary-btn small-btn">⟳</button>
+          <button id="logoutBtn" class="secondary-btn">Logout</button>
+          <div class="profile-chip">
+            <img src="https://via.placeholder.com/36" alt="User Avatar">
+            <div>
+              <strong id="profileName">Admin</strong>
+              <span id="profileRole">Super Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="dashboard-top-cards">
+          <article class="top-card accent-card">
+            <div>
+              <p>Students</p>
+              <strong id="totalStudents">0</strong>
+            </div>
+            <span>👥</span>
+            <small>+12 this month</small>
+          </article>
+          <article class="top-card accent-card green-card">
+            <div>
+              <p>Teachers</p>
+              <strong id="totalTeachers">0</strong>
+            </div>
+            <span>👩‍🏫</span>
+            <small>+3 this month</small>
+          </article>
+          <article class="top-card accent-card orange-card">
+            <div>
+              <p>Classes</p>
+              <strong>42</strong>
+            </div>
+            <span>🏫</span>
+            <small>+2 this month</small>
+          </article>
+          <article class="top-card accent-card blue-card">
+            <div>
+              <p>Attendance</p>
+              <strong>92.6%</strong>
+            </div>
+            <span>📈</span>
+            <small>+5.3% this month</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-main">
+            <div class="panel chart-panel">
+              <div class="panel-header">
+                <h4>Attendance Overview</h4>
+                <select>
+                  <option>This Week</option>
+                  <option>This Month</option>
+                </select>
+              </div>
+              <div class="chart-graphic attendance-chart">
+                <div class="chart-line"></div>
+                <div class="chart-dots">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel summary-panel">
+              <div class="panel-header">
+                <h4>Students by Class</h4>
+                <span>1,248 Total</span>
+              </div>
+              <div class="donut-chart">
+                <span>1,248</span>
+              </div>
+              <div class="legend-list">
+                <div><span class="legend-dot blue"></span>Grade 9 <strong>320</strong></div>
+                <div><span class="legend-dot purple"></span>Grade 10 <strong>298</strong></div>
+                <div><span class="legend-dot green"></span>Grade 11 <strong>326</strong></div>
+                <div><span class="legend-dot orange"></span>Grade 12 <strong>304</strong></div>
+              </div>
+            </div>
+
+            <div class="panel activity-panel">
+              <div class="panel-header">
+                <h4>Recent Activities</h4>
+                <a href="#">View all</a>
+              </div>
+              <ul class="activity-list">
+                <li><strong>New student</strong> John Doe admitted in Grade 10. <span>2 hours ago</span></li>
+                <li><strong>Assignment submitted</strong> by 25 students in Grade 11. <span>4 hours ago</span></li>
+                <li><strong>Fee collection</strong> of $12,450 completed. <span>6 hours ago</span></li>
+                <li><strong>Library issue</strong> "Science Fundamentals" to Sarah Johnson. <span>1 day ago</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="dashboard-side">
+            <div class="panel calendar-panel">
+              <div class="panel-header"><h4>May 2025</h4></div>
+              <div class="calendar-grid">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                <span></span><span></span><span></span><span></span><span></span><span class="calendar-day active">21</span><span></span>
+                <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="panel notices-panel">
+              <div class="panel-header">
+                <h4>Announcements</h4>
+                <a href="#">View all</a>
+              </div>
+              <ul class="announcement-list">
+                <li><strong>Annual Sports Day</strong><span>May 28, 2025</span></li>
+                <li><strong>Parent-Teacher Meeting</strong><span>May 30, 2025</span></li>
+                <li><strong>Examination Notice</strong><span>June 10, 2025</span></li>
+              </ul>
+            </div>
+
+            <div class="panel events-panel">
+              <div class="panel-header">
+                <h4>Upcoming Events</h4>
+                <a href="#">View all</a>
+              </div>
+              <ul class="announcement-list">
+                <li><strong>Annual Sports Day</strong><span>08:00 AM</span></li>
+                <li><strong>Parent-Teacher Meeting</strong><span>10:00 AM</span></li>
+                <li><strong>Final Exams Start</strong><span>09:00 AM</span></li>
+              </ul>
+            </div>
+
+            <div class="panel fee-panel">
+              <div class="panel-header">
+                <h4>Fee Collection</h4>
+                <span>This Month</span>
+              </div>
+              <div class="fee-graphic">
+                <div class="fee-circle">78%</div>
+              </div>
+              <div class="fee-summary">
+                <div><strong>$18,000</strong><span>Total Fees</span></div>
+                <div><strong>$14,040</strong><span>Collected</span></div>
+                <div><strong>$3,960</strong><span>Pending</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="registration" class="page">
+        <div class="page-heading">
+          <h3>Student Registration</h3>
+          <p>Add new learners and manage registration details.</p>
+        </div>
+        <div class="split-panel">
+          <form id="studentForm" class="form-card">
+            <h4>New Student Form</h4>
+            <div class="form-grid">
+              <label>Full Name<input type="text" id="studentName" required></label>
+              <label>Class<input type="text" id="studentClass" placeholder="e.g. Grade 3" required></label>
+              <label>Age<input type="number" id="studentAge" min="4" max="18" required></label>
+              <label>Parent / Guardian<input type="text" id="studentParent" required></label>
+              <label>Email<input type="email" id="studentEmail"></label>
+              <label>Phone<input type="tel" id="studentPhone"></label>
+              <label>Enrollment Date<input type="date" id="studentDate" required></label>
+              <label>Status<select id="studentStatus"><option value="Active">Active</option><option value="Pending">Pending</option><option value="Graduated">Graduated</option></select></label>
+            </div>
+            <button type="submit" class="primary-btn">Register Student</button>
+          </form>
+          <div class="table-card">
+            <h4>Registered Students</h4>
+            <input type="search" id="studentSearch" placeholder="Search students...">
+            <table>
+              <thead><tr><th>Name</th><th>Class</th><th>Age</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="students" class="page">
+        <div class="page-heading">
+          <h3>Students</h3>
+          <p>View, search, and filter learner records.</p>
+        </div>
+        <div class="panel">
+          <div class="toolbar">
+            <input type="search" id="studentsSearch" placeholder="Search by name or class">
+            <select id="studentsFilter">
+              <option value="All">All status</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Class</th><th>Age</th><th>Parent</th><th>Status</th></tr></thead>
+            <tbody id="studentsList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="teachers" class="page">
+        <div class="page-heading">
+          <h3>Teacher Management</h3>
+          <p>Manage teacher profiles and assignments.</p>
+        </div>
+        <div class="split-panel">
+          <form id="teacherForm" class="form-card">
+            <h4>New Teacher</h4>
+            <div class="form-grid">
+              <label>Full Name<input type="text" id="teacherName" required></label>
+              <label>Subject<input type="text" id="teacherSubject" required></label>
+              <label>Class Assigned<input type="text" id="teacherClass" required></label>
+              <label>Email<input type="email" id="teacherEmail"></label>
+              <label>Phone<input type="tel" id="teacherPhone"></label>
+            </div>
+            <button type="submit" class="primary-btn">Add Teacher</button>
+          </form>
+          <div class="table-card">
+            <h4>Teachers</h4>
+            <table>
+              <thead><tr><th>Name</th><th>Subject</th><th>Class</th><th>Contact</th><th>Actions</th></tr></thead>
+              <tbody id="teacherTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="exams" class="page">
+        <div class="page-heading">
+          <h3>Exam Management</h3>
+          <p>Set schedules, grades and review exam performance.</p>
+        </div>
+        <div class="split-panel">
+          <form id="examForm" class="form-card">
+            <h4>Schedule Exam</h4>
+            <div class="form-grid">
+              <label>Exam Title<input type="text" id="examTitle" required></label>
+              <label>Class<input type="text" id="examClass" required></label>
+              <label>Date<input type="date" id="examDate" required></label>
+              <label>Subject<input type="text" id="examSubject" required></label>
+              <label>Max Score<input type="number" id="examMaxScore" value="100" required></label>
+            </div>
+            <button type="submit" class="primary-btn">Save Exam</button>
+          </form>
+          <div class="table-card">
+            <h4>Exam Schedule</h4>
+            <table>
+              <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Subject</th><th>Max</th><th>Actions</th></tr></thead>
+              <tbody id="examTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" id="gradesPanel">
+          <h4>Grade Entry</h4>
+          <div class="form-grid">
+            <label>Student Name<input type="text" id="gradeStudentName"></label>
+            <label>Exam Title<input type="text" id="gradeExamTitle"></label>
+            <label>Score<input type="number" id="gradeScore" min="0"></label>
+            <label>Remarks<input type="text" id="gradeRemarks"></label>
+          </div>
+          <button id="saveGradeBtn" class="secondary-btn">Record Grade</button>
+          <div class="table-card mt-20">
+            <h4>Grade Records</h4>
+            <table>
+              <thead><tr><th>Student</th><th>Exam</th><th>Score</th><th>Remarks</th></tr></thead>
+              <tbody id="gradeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="attendance" class="page">
+        <div class="page-heading">
+          <h3>Attendance Tracker</h3>
+          <p>Record attendance for learners per day.</p>
+        </div>
+        <div class="panel">
+          <div class="form-grid attendance-grid">
+            <label>Date<input type="date" id="attendanceDate"></label>
+            <label>Class<input type="text" id="attendanceClass" placeholder="e.g. Grade 2"></label>
+          </div>
+          <button id="recordAttendanceBtn" class="primary-btn">Record Attendance Notes</button>
+          <div class="table-card mt-20">
+            <h4>Attendance Records</h4>
+            <table>
+              <thead><tr><th>Date</th><th>Class</th><th>Present</th><th>Absent</th><th>Remarks</th></tr></thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="library" class="page">
+        <div class="page-heading">
+          <h3>Library</h3>
+          <p>Track books and issue/return status.</p>
+        </div>
+        <div class="split-panel">
+          <form id="bookForm" class="form-card">
+            <h4>Add New Book</h4>
+            <div class="form-grid">
+              <label>Title<input type="text" id="bookTitle" required></label>
+              <label>Author<input type="text" id="bookAuthor" required></label>
+              <label>ISBN<input type="text" id="bookISBN"></label>
+              <label>Category<input type="text" id="bookCategory"></label>
+              <label>Copies<input type="number" id="bookCopies" min="1" value="1"></label>
+            </div>
+            <button type="submit" class="primary-btn">Add Book</button>
+          </form>
+          <div class="table-card">
+            <h4>Book Inventory</h4>
+            <table>
+              <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Copies</th><th>Actions</th></tr></thead>
+              <tbody id="bookTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="finance" class="page">
+        <div class="page-heading">
+          <h3>Finance</h3>
+          <p>Track school fees, payments and due balances.</p>
+        </div>
+        <div class="panel">
+          <div class="form-grid">
+            <label>Student Name<input type="text" id="feeStudentName" required></label>
+            <label>Class<input type="text" id="feeClass" required></label>
+            <label>Amount Due<input type="number" id="feeAmountDue" value="0" required></label>
+            <label>Amount Paid<input type="number" id="feeAmountPaid" value="0" required></label>
+          </div>
+          <button id="saveFeeBtn" class="primary-btn">Save Payment</button>
+          <div class="table-card mt-20">
+            <h4>Fee Records</h4>
+            <table>
+              <thead><tr><th>Student</th><th>Class</th><th>Due</th><th>Paid</th><th>Balance</th></tr></thead>
+              <tbody id="feeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="transport" class="page">
+        <div class="page-heading">
+          <h3>Transport</h3>
+          <p>Manage school bus routes, stops, and driver assignments.</p>
+        </div>
+        <div class="panel">
+          <h4>Bus Schedule</h4>
+          <table>
+            <thead><tr><th>Route</th><th>Driver</th><th>Pickup</th><th>Drop-off</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Route A</td><td>Hassan</td><td>City Center</td><td>Ilays School</td><td>On Time</td></tr>
+              <tr><td>Route B</td><td>Amina</td><td>North Gate</td><td>Ilays School</td><td>Delayed</td></tr>
+              <tr><td>Route C</td><td>Omar</td><td>East Park</td><td>Ilays School</td><td>On Time</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="messages" class="page">
+        <div class="page-heading">
+          <h3>Messages</h3>
+          <p>Quickly review alerts, announcements, and direct notes.</p>
+        </div>
+        <div class="panel">
+          <h4>Inbox</h4>
+          <div class="message-list">
+            <article class="message-card">
+              <strong>Principal</strong>
+              <p>Reminder: Parent-teacher meeting is scheduled for May 30.</p>
+              <small>2 hours ago</small>
+            </article>
+            <article class="message-card">
+              <strong>Transport</strong>
+              <p>Route B bus is delayed by 10 minutes due to traffic.</p>
+              <small>4 hours ago</small>
+            </article>
+            <article class="message-card">
+              <strong>Finance</strong>
+              <p>Fee collection report has been updated for Grade 5.</p>
+              <small>Yesterday</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="online-portal" class="page">
+        <div class="page-heading">
+          <h3>Online Portal</h3>
+          <p>Mock online portal dashboard for parents and students.</p>
+        </div>
+        <div class="split-panel">
+          <div class="panel portal-card">
+            <h4>Parent / Student Login</h4>
+            <p>This portal is part of the school system experience. Use it to view attendance, exams and notices.</p>
+            <div class="portal-card-details">
+              <p><strong>Portal URL:</strong> local file system</p>
+              <p><strong>Example login:</strong> parent@ilays.com / password</p>
+            </div>
+          </div>
+          <div class="panel portal-grid">
+            <div class="portal-widget">
+              <h5>Latest Announcements</h5>
+              <ul id="portalAnnouncements" class="list"></ul>
+            </div>
+            <div class="portal-widget">
+              <h5>Online Requests</h5>
+              <textarea id="onlineRequest" placeholder="Enter a request for administration..."></textarea>
+              <button id="submitRequestBtn" class="secondary-btn">Submit Request</button>
+              <div id="requestResponse" class="request-response hidden">Your request has been sent. Administration will respond shortly.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="page-heading">
+          <h3>Administration</h3>
+          <p>Manage policies, term dates, and school-wide notices.</p>
+        </div>
+        <div class="panel">
+          <h4>School Settings</h4>
+          <div class="form-grid">
+            <label>Current Term<select id="termSelect"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></label>
+            <label>Term Start<input type="date" id="termStart"></label>
+            <label>Term End<input type="date" id="termEnd"></label>
+            <label>Office Hours<input type="text" id="officeHours" placeholder="8:00 AM - 4:00 PM"></label>
+          </div>
+          <button id="saveAdminSettings" class="primary-btn">Save Settings</button>
+        </div>
+        <div class="panel mt-20">
+          <h4>Staff Directory</h4>
+          <div class="form-grid">
+            <label>Name<input type="text" id="staffName"></label>
+            <label>Role<input type="text" id="staffRole"></label>
+            <label>Department<input type="text" id="staffDepartment"></label>
+          </div>
+          <button id="saveStaffBtn" class="secondary-btn">Add Staff</button>
+          <table class="mt-20">
+            <thead><tr><th>Name</th><th>Role</th><th>Department</th></tr></thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="app-footer">
+        <div>© 2026 Ilays Primary School. Built with HTML, CSS & JS.</div>
+        <div class="footer-links">
+          <a href="#">Support</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
